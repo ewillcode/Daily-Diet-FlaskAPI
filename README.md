@@ -1,95 +1,67 @@
-# Daily Diet FlaskAPI
+# Daily Diet Flask API
 
-API REST em Flask para gerenciamento de usuários e refeições, com autenticação, roles (user/admin) e SQLite como banco de dados.
-
-Repositório: [https://github.com/ewillcode/Daily-Diet-FlaskAPI](https://github.com/ewillcode/Daily-Diet-FlaskAPI)
+API para controle de refeições e usuários, desenvolvida com Flask, Flask-SQLAlchemy e Flask-Login.
 
 ## Funcionalidades
 
-- Cadastro e login de usuários.
-- Diferenciação de papéis (`user` e `admin`).
-- Usuários podem criar, listar, editar e apagar suas próprias refeições.
-- Admin pode gerenciar todos os usuários e refeições.
-- Respostas em JSON, pronto para API REST.
-- Controle de dieta nas refeições (`dentro_dieta`: true/false).
-- Datas gravadas no horário de Brasília (`America/Sao_Paulo`).
+- Cadastro e autenticação de usuários (admin e user)
+- Registro, edição, exclusão e listagem de refeições
+- Controle de acesso por papel (admin pode criar usuários e gerenciar todas as refeições)
+- Banco de dados SQLite
 
-## Estrutura do projeto
+## Estrutura
 
-Daily-Diet-FlaskAPI/
-├─ app.py
-├─ models.py
-├─ routes.py
-├─ instance/
-│ └─ database.db # ignorado no git
-├─ requirements.txt
-└─ .gitignore
-
-bash
-Copiar código
+- `app.py`: Código principal da API, modelos, rotas e autenticação
+- `database.py`: Instância do SQLAlchemy
+- `instance/database.db`: Banco de dados SQLite
+- `.gitignore`: Arquivos e pastas ignorados pelo Git
 
 ## Instalação
 
-1. Clonar o repositório:
+1. Clone o repositório:
+   ```sh
+   git clone https://github.com/ewillcode/Daily-Diet-FlaskAPI.git
+   cd Daily-Diet-FlaskAPI
+   ```
 
-git clone https://github.com/ewillcode/Daily-Diet-FlaskAPI.git
-cd Daily-Diet-FlaskAPI
-Criar e ativar ambiente virtual:
+2. Crie e ative um ambiente virtual:
+   ```sh
+   python -m venv venv
+   source venv/bin/activate  # Linux/Mac
+   venv\Scripts\activate     # Windows
+   ```
 
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# Linux / Mac
-source venv/bin/activate
-Instalar dependências:
+3. Instale as dependências:
+   ```sh
+   pip install flask flask_sqlalchemy flask_login
+   ```
 
+## Uso
 
-pip install -r requirements.txt
-Configuração inicial
-Criar o banco de dados e o usuário admin:
+1. Execute o projeto:
+   ```sh
+   python app.py
+   ```
 
-python criar_admin.py
-Usuário admin padrão:
+2. Acesse as rotas via ferramentas como Postman ou cURL.
 
-username: admin
-password: 123
-Ou usar o Flask shell:
+## Principais Endpoints
 
-flask shell
->>> from app import db, User
->>> with app.app_context():
-...     db.create_all()
-...     admin = User(username="admin", password="123", role="admin")
-...     db.session.add(admin)
-...     db.session.commit()
-Rotas principais (API JSON)
-Método	Rota	Descrição
-POST	/login	Faz login do usuário
-GET	/logout	Faz logout
-POST	/criar_usuario	Cria novo usuário (admin apenas)
-POST	/criar_refeicao	Cria uma nova refeição para o usuário logado
-GET	/refeicoes	Lista todas as refeições do usuário (admin vê todas)
-GET	/refeicao/<id>	Lista uma refeição específica
-PUT	/refeicao/<id>	Edita uma refeição (admin pode qualquer uma)
-DELETE	/refeicao/<id>	Apaga uma refeição (admin pode qualquer uma)
+- `POST /login`: Login do usuário
+- `GET /logout`: Logout
+- `POST /criar_usuario`: Criação de usuário (apenas admin)
+- `POST /criar_refeicao`: Registrar refeição
+- `PUT /refeicao/<id>`: Editar refeição
+- `DELETE /refeicao/<id>`: Remover refeição
+- `GET /refeicao/<id>`: Detalhes de uma refeição
+- `GET /refeicoes`: Listar refeições
 
-Todas as rotas de criação/edição/deleção exigem estar logado.
+## Observações
 
-.gitignore
-Banco database.db é ignorado para não enviar dados sensíveis.
+- O banco de dados é criado automaticamente na pasta `instance/`.
+- Senhas são armazenadas em texto puro (apenas para fins didáticos, não recomendado em produção).
+- Para criar usuários, é necessário estar autenticado como admin.
 
-Ambientes virtuais e cache do Python também são ignorados.
+---
 
-Executando a aplicação
-
-flask run
-A API estará disponível em:
-
-http://127.0.0.1:5000/
-
-Observações
-Senha do admin padrão é 123, troque imediatamente em produção.
-
-- Datas das refeições são registradas automaticamente no horário UTC no momento da criação.
-
-Projeto ideal para aprendizado de Flask, SQLAlchemy, login e roles.
+Projeto desenvolvido por [ewillcode](https://github.com/ewillcode)
